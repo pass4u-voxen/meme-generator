@@ -139,7 +139,7 @@
     function draw() {
       const cv = d.stage === 'check' ? d.small[d.i] : d.now, f = cur(), k = view.width / d.w, c = view.getContext('2d');
       c.setTransform(1, 0, 0, 1, 0, 0); c.imageSmoothingQuality = 'high'; c.drawImage(cv, 0, 0, view.width, view.height);
-      sticker(c, getFace(), f.x * k, f.y * k, f.s * k, f.rot, 0);
+      if (d.info.blend) window.Blend.blend(c, getFace(), cv, { ...f, w: d.w, h: d.h }, { x: f.x * k, y: f.y * k, s: f.s * k }, 0, d.info.blend); else sticker(c, getFace(), f.x * k, f.y * k, f.s * k, f.rot, 0);
     }
     // 막대를 빨리 움직여도 마지막 장면만 보여 줘요
     let want = null, busy = false;
@@ -265,7 +265,8 @@
       id: 'clip', key: info.key, name: info.name, dur, split, thumb: Math.min(dur - 0.1, split + 0.6), bpm: info.bpm, tune: info.tune, a: info.a, b: info.b, capY: info.capY ?? (top > n * 0.3 ? 1130 : 236), // 얼굴이 위쪽이면 자막은 아래로
       draw(c, t, face, open) {
         const i = at(t), p = place(t, i); c.imageSmoothingQuality = 'high'; c.fillStyle = '#000'; c.fillRect(0, 0, W, H); c.drawImage(hi?.i === i ? hi.bmp : small[i], p.x, p.y, w * p.z, h * p.z);
-        sticker(c, face, p.x + X[i] * p.z, p.y + Y[i] * p.z, S[i] * p.z, rots[i] + Math.sin(t * 5) * 0.03, open);
+        if (info.blend) window.Blend.blend(c, face, small[i], { x: X[i], y: Y[i], s: S[i], rot: rots[i], w, h }, { x: p.x + X[i] * p.z, y: p.y + Y[i] * p.z, s: S[i] * p.z }, open, info.blend);
+        else sticker(c, face, p.x + X[i] * p.z, p.y + Y[i] * p.z, S[i] * p.z, rots[i] + Math.sin(t * 5) * 0.03, open);
       },
       // 저장할 때만 또렷한 장면을 하나씩 펼쳐요
       async ready(t) { const i = at(t); if (hi?.i === i) return; const bmp = await createImageBitmap(jpg[i]); hi?.bmp.close(); hi = { i, bmp }; },
@@ -274,7 +275,7 @@
   }
 
   // 목록 카드: 영상의 한 장면 위에 지금 얼굴을 붙여 보여 줘요
-  function poster(cv, img, g, face) { const c = cv.getContext('2d'), [x, y, s, rot] = g.at; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(img, 0, 0, cv.width, cv.height); sticker(c, face, x * cv.width, y * cv.height, s * cv.width, rot, 0); }
+  function poster(cv, img, g, face) { const c = cv.getContext('2d'), [x, y, s, rot] = g.at; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(img, 0, 0, cv.width, cv.height); const W = cv.width, H = cv.height, p = { x: x * W, y: y * H, s: s * W, rot, w: W, h: H }; if (g.blend) window.Blend.blend(c, face, img, p, p, 0, g.blend); else sticker(c, face, p.x, p.y, p.s, rot, 0); }
 
   window.Clip = { setup, poster, _test: { gray, between, before: (frames, path, key) => follow(frames, path, key, 0) } };
 }

@@ -46,8 +46,9 @@
     c.save();
     c.translate(FW / 2, FH / 2); c.scale(FW / f.w, FW / f.w); c.rotate(-f.rot); c.translate(-f.cx, -f.cy);
     c.imageSmoothingQuality = 'high'; c.drawImage(src, 0, 0); c.restore();
+    const raw = document.createElement('canvas'); raw.width = FW; raw.height = FH; raw.getContext('2d').drawImage(cv, 0, 0);
     if (cartoon) toon(c, FW, FH);
-    return { img: cv, mouth: Math.max(0.55, Math.min(0.9, f.mouth)) };
+    return { img: cv, raw, mouth: Math.max(0.55, Math.min(0.9, f.mouth)) };
   }
 
   // 랜드마크 68점에서 위치 계산

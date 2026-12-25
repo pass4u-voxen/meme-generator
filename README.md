@@ -15,15 +15,15 @@
 | 춤추는 돼지, 비웃는 돼지 | [Le cochon danseur (1907)](https://commons.wikimedia.org/wiki/File:Le_cochon_danseur_(1907)_-_yt.webm) | 저작권 만료 |
 | 대나무 먹는 판다 | [Berlin zoologisk hage 2026-04-07 mov11](https://commons.wikimedia.org/wiki/File:Berlin_zoologisk_hage_2026-04-07_mov11.webm) | CC0 |
 | 옥수수 원숭이 | [Ubud monkeys 2 - eating corn](https://commons.wikimedia.org/wiki/File:Ubud_monkeys_2_-_eating_corn.webm) | CC0 |
-| 간식 먹는 원숭이 | [Uluwatu monkey 3 - eating](https://commons.wikimedia.org/wiki/File:Uluwatu_monkey_3_-_eating.webm) | CC0 |
 | 조르는 곰 | [2025-09-20-vdk-skt-bears-124611](https://commons.wikimedia.org/wiki/File:2025-09-20-vdk-skt-bears-124611.webm) | CC0 |
 | 드러누운 젖소 | [Cow in Cantabria](https://commons.wikimedia.org/wiki/File:Cow_in_Cantabria.webm) | CC0 |
-| 코앞의 아기 돼지 | [Miniature piglet](https://commons.wikimedia.org/wiki/File:Miniature_piglet.ogv) | CC0 |
+
+목록의 동물 영상은 얼굴이 자연스럽게 녹아들고, 직접 넣은 영상에는 합성인 걸 알 수 있게 스티커로 붙어요.
 
 ## 영상 더하기
 
 1. 편집해도 되는 영상을 `raw/`에 넣어요(저장소에는 올라가지 않아요).
-2. `tools/clips.json`에 구간, 자르는 범위, 자막, 얼굴 고정점(`[초, x, y, 크기, 기울기]`)을 적어요. 고정점 사이는 추적기가 채워요.
+2. `tools/clips.json`에 구간, 자르는 범위, 자막, 얼굴 고정점(`[초, x, y, 크기, 기울기]`)을 적어요. 고정점 사이는 추적기가 채워요. 합성 느낌은 `blend`로 조절해요. 정면이 잘 보이고 손에 가리지 않는 동물 영상이 좋아요.
 3. `node tools/add-clip.js raw 새이름`을 실행하면 `clips/`와 `gallery.js`가 만들어져요. ffmpeg가 필요해요.
 
 ## 파일
@@ -32,7 +32,8 @@
 | --- | --- |
 | `index.html`, `style.css`, `app.js` | 화면과 전체 흐름 |
 | `face.js`, `models.js` | 얼굴 찾기와 오려내기 |
-| `clip.js` | 영상에 얼굴 붙이기, 움직임 추적 |
+| `blend.js` | 얼굴을 동물 머리에 녹여 넣는 합성. 빛, 색, 털, 기울기를 영상에 맞춰요 |
+| `clip.js` | 움직임 추적, 직접 넣은 영상에 스티커로 붙이기 |
 | `clips/`, `gallery.js`, `tools/` | 미리 만든 영상과 만드는 도구 |
 | `scenes.js`, `fresh.js` | 만화 장면 |
 | `sound.js`, `export.js`, `local.js` | 효과음, 영상 만들기, 저장 |
